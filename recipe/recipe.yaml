@@ -52,7 +52,9 @@ tests:
       imports:
         - phonopy
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - files:
       source:
         - test
