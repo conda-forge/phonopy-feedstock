@@ -13,10 +13,8 @@ source:
 
 build:
   number: 0
-  skip:
-    - python_impl == 'pypy'
-    - target_platform in ["linux-aarch64", "linux-ppc64le"] and "cp314t" in python
-  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed --no-cache-dir -vvv
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   python:
     entry_points:
       - phonopy = phonopy.scripts.phonopy:run
@@ -35,67 +33,32 @@ build:
       - phonopy-qe-born = phonopy.scripts.phonopy_qe_born:run
 
 requirements:
-  build:
-    - if: build_platform != target_platform
-      then:
-        - python
-        - cross-python_${{ target_platform }}
-        - numpy
-    - pip
-    - scikit-build-core
-    - nanobind
-    - cmake
-    - if: not win
-      then: make
-      else: ninja
-    - setuptools_scm
-    - if: osx or arm64
-      then: llvm-openmp
-    - if: linux
-      then: libgomp
-    - ${{ compiler('c') }}
-    - ${{ compiler('cxx') }}
-    - ${{ stdlib("c") }}
   host:
-    - python
-    - numpy
+    - python ${{ python_min }}.*
     - pip
-    - scikit-build-core
-    - nanobind
-    - cmake
-    - if: not win
-      then: make
-      else: ninja
-    - setuptools_scm
-    - if: win
-      then:
-        - libblas * *openblas
-        - libcblas * *openblas
-        - liblapack * *openblas
+    - setuptools >=77
+    - setuptools-scm
   run:
-    - python
-    - spglib >=2.5
+    - python >=${{ python_min }}
+    - numpy >=1.17.0
+    - pyyaml >=5.3
     - matplotlib-base >=2.2.2
     - h5py >=3.0
-    - pyyaml >=5.3
+    - spglib >=2.5
     - symfc >=1.8
     - phonors >=0.9.0
-    - if: win
-      then:
-        - libblas * *openblas
-        - libcblas * *openblas
-        - liblapack * *openblas
-    - numpy >=1.17.0
 tests:
   - python:
       imports:
         - phonopy
       pip_check: true
+      python_version: ${{ python_min }}.*
   - files:
       source:
         - test
     requirements:
       run:
+        - python ${{ python_min }}.*
         - pytest
         - pip
     script:
