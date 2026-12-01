@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: 4.12.0
+  version: "4.13.0"
 
 package:
   name: phonopy
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/phonopy/phonopy-${{ version }}.tar.gz
-  sha256: 9d1c8e3763f599dd8a7084fcabad7489b3a27bbb4deabf655d19446a86f62e59
+  sha256: 06bee2f875606b212a42c6311a4309a9dc42fcb7fe56b2fc1856c9c6f6fb0818
 
 build:
   number: 0
