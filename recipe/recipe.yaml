@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "4.15.1"
+  version: "4.16.0"
 
 package:
   name: phonopy
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/phonopy/phonopy-${{ version }}.tar.gz
-  sha256: a4cb4690b081d3222d8dafb3a8581d369c02ea8bfc06d22499d4ed6b30cca063
+  sha256: 7c0551d2671266ab3709be507e86a943ae4fd6fece632f97d0d6843e83a4141a
 
 build:
   number: 0
@@ -46,7 +46,7 @@ requirements:
     - h5py >=3.0
     - spglib >=2.5
     - symfc >=1.9
-    - phonors >=0.9.1,<0.10
+    - phonors >=0.10.0,<0.11
     - scipy
 tests:
   - python:
